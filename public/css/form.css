@@ -1,0 +1,147 @@
+:root {
+  --navy: #0b1f3a;
+  --gold: #c9a24b;
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --text: #23262b;
+  --muted: #6b7280;
+  --error: #b3261e;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 40px 16px;
+}
+
+.page-header {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.page-header h1 {
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.form-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.08);
+  border-top: 4px solid var(--gold);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d8dbe0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.12);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 0.82rem;
+  margin-top: 4px;
+  display: none;
+}
+
+.field-error input,
+.field-error textarea {
+  border-color: var(--error);
+}
+
+.field-error .error-message {
+  display: block;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button[type="submit"]:hover {
+  background: #142a4d;
+}
+
+.form-status {
+  max-width: 640px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: none;
+  font-size: 0.92rem;
+}
+
+.form-status.success {
+  display: block;
+  background: #e7f6ec;
+  color: #1d6b3b;
+  border: 1px solid #b9e4c6;
+}
+
+.form-status.failure {
+  display: block;
+  background: #fbeaea;
+  color: var(--error);
+  border: 1px solid #f2c2be;
+}
+
+@media (max-width: 500px) {
+  .field-row { grid-template-columns: 1fr; }
+  .form-card { padding: 22px; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit an Obituary | Obituary Platform</title>
+  <meta name="description" content="Submit an obituary to be published and shared on the Obituary Platform.">
+  <link rel="stylesheet" href="/css/form.css">
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>Submit an Obituary</h1>
+    <p>Share a tribute and keep a loved one's memory alive.</p>
+  </div>
+
+  <form id="obituary-form" class="form-card" method="POST" action="/submit_obituary" novalidate>
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" maxlength="100" required>
+      <div class="error-message"></div>
+    </div>
+
+    <div class="field-row">
+      <div class="form-group">
+        <label for="date_of_birth">Date of Birth</label>
+        <input type="date" id="date_of_birth" name="date_of_birth" required>
+        <div class="error-message"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="date_of_death">Date of Death</label>
+        <input type="date" id="date_of_death" name="date_of_death" required>
+        <div class="error-message"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Obituary Content</label>
+      <textarea id="content" name="content" placeholder="Share their story, achievements, and the memories they leave behind..." required></textarea>
+      <div class="error-message"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="author">Your Name (Author)</label>
+      <input type="text" id="author" name="author" maxlength="100" required>
+      <div class="error-message"></div>
+    </div>
+
+    <button type="submit">Submit Obituary</button>
+  </form>
+
+  <div id="form-status" class="form-status"></div>
+
+  <script src="/js/form-validate.js"></script>
+</body>
+</html>

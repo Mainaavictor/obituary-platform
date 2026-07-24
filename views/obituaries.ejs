@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Task 6: dynamic meta tags -->
+  <title>Obituaries | Page <%= page %> | Obituary Platform</title>
+  <meta name="description" content="Browse recent obituaries and tributes shared on the Obituary Platform.">
+  <meta name="keywords" content="obituaries, obituary, tribute, memorial, death notice">
+
+  <!-- Canonical tag to avoid duplicate content across paginated pages -->
+  <link rel="canonical" href="<%= baseUrl %>/obituaries<%= page > 1 ? `?page=${page}` : '' %>">
+
+  <!-- Open Graph tags for social sharing previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Obituaries | Obituary Platform">
+  <meta property="og:description" content="Browse recent obituaries and tributes shared on the Obituary Platform.">
+  <meta property="og:url" content="<%= baseUrl %>/obituaries">
+
+  <!-- Structured data: this listing page as an ItemList of obituaries -->
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": obituaries.map((o, i) => ({
+      "@type": "ListItem",
+      "position": (page - 1) * 10 + i + 1,
+      "url": `${baseUrl}/obituaries/${o.slug}`,
+      "name": o.name
+    }))
+  }) %>
+  </script>
+
+  <link rel="stylesheet" href="/css/list.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Obituaries</h1>
+    <a href="/obituary_form.html">+ Submit an Obituary</a>
+  </header>
+
+  <div class="container">
+    <% if (obituaries.length === 0) { %>
+      <p class="empty-state">No obituaries have been published yet.</p>
+    <% } else { %>
+      <% obituaries.forEach(o => { %>
+        <article class="obituary-card">
+          <h2><a href="/obituaries/<%= o.slug %>"><%= o.name %></a></h2>
+          <p class="obituary-meta">
+            <%= new Date(o.date_of_birth).toLocaleDateString() %> &ndash;
+            <%= new Date(o.date_of_death).toLocaleDateString() %>
+            &middot; Submitted by <%= o.author %>
+          </p>
+        </article>
+      <% }) %>
+
+      <!-- Pagination (Task 5) -->
+      <nav class="pagination" aria-label="Obituary pagination">
+        <% if (page > 1) { %>
+          <a href="/obituaries?page=<%= page - 1 %>">&laquo; Previous</a>
+        <% } %>
+        <span class="current">Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a href="/obituaries?page=<%= page + 1 %>">Next &raquo;</a>
+        <% } %>
+      </nav>
+    <% } %>
+  </div>
+</body>
+</html>
